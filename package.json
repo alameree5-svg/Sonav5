@@ -1,0 +1,23 @@
+{
+  "name": "sona-pro-v5-contracts-full-arabic",
+  "version": "5.2.0",
+  "description": "Sona Recruitment - Expanded Arabic/English contracts system (temp/perm/trial) with PDF, signatures, settings, users, payments, reports",
+  "main": "server.js",
+  "engines": {
+    "node": "18.x"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "body-parser": "^1.20.2",
+    "connect-sqlite3": "^0.9.15",
+    "ejs": "^3.1.9",
+    "express": "^4.19.2",
+    "express-session": "^1.17.3",
+    "multer": "^1.4.5-lts.2",
+    "pdfkit": "^0.14.0",
+    "sqlite3": "^5.1.7"
+  }
+}

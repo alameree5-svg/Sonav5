@@ -1,0 +1,54 @@
+
+<%- include('layout_head',{title:t('dashboard'),lang, user}) %>
+  <div class="card">
+    <h3><%= t('today_summary') %></h3>
+    <div class="row">
+      <div class="col stat green">💰 <%= t('today_payments_total') %>: <b><%= today.total_amount.toFixed(2) %> <%= t('currency') %></b> ( <%= t('count') %>: <%= today.payments_count %> )</div>
+      <div class="col stat blue">📑 <%= t('today_contracts') %>: <b><%= today.contracts_count %></b></div>
+      <div class="col stat orange">📊 <%= t('avg_per_contract') %>: <b><%= summary.avg_per_contract.toFixed(2) %> <%= t('currency') %></b></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><%= t('near_expiry') %></h3>
+    <table class="table">
+      <thead><tr><th><%= t('type') %></th><th><%= t('contract_no') %></th><th><%= t('name') %></th><th><%= t('ends_at') %></th></tr></thead>
+      <tbody>
+        <% nearing.forEach(n => { %>
+          <tr>
+            <td><span class="badge"><%= n.type %></span></td>
+            <td><a href="/contracts/<%= n.kind %>/<%= n.id %>">#<%= n.contract_no %></a></td>
+            <td><%= n.name %></td>
+            <td><%= n.date_to || '' %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3><%= t('last5') %></h3>
+    <table class="table">
+      <thead><tr><th><%= t('type') %></th><th><%= t('contract_no') %></th><th><%= t('name') %></th><th><%= t('created_at') %></th></tr></thead>
+      <tbody>
+        <% last5.forEach(c => { %>
+          <tr>
+            <td><span class="badge"><%= c.type %></span></td>
+            <td><a href="/contracts/<%= c.kind %>/<%= c.id %>">#<%= c.contract_no %></a></td>
+            <td><%= c.name %></td>
+            <td><%= c.created_at %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3><%= t('overall_summary') %></h3>
+    <div class="row">
+      <div class="col stat green">💰 <%= t('total_amount') %>: <b><%= summary.total_amount.toFixed(2) %> <%= t('currency') %></b></div>
+      <div class="col stat blue">📑 <%= t('contracts_total') %>: <b><%= summary.contracts_total %></b></div>
+      <div class="col stat orange">📊 <%= t('avg_per_contract') %>: <b><%= summary.avg_per_contract.toFixed(2) %> <%= t('currency') %></b></div>
+    </div>
+  </div>
+<%- include('layout_foot') %>

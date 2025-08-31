@@ -1,0 +1,20 @@
+
+<%- include('layout_head',{title:t('users'),lang,user}) %>
+<div class="card">
+  <form method="POST" action="/users/new" class="row">
+    <div class="col"><label><%= t('username') %></label><input name="username" required></div>
+    <div class="col"><label><%= t('password') %></label><input type="password" name="password" required></div>
+    <div class="col"><label><%= t('role') %></label><select name="role"><option>admin</option><option>staff</option></select></div>
+    <div class="col"><label>&nbsp;</label><button class="btn"><%= t('add_user') %></button></div>
+  </form>
+</div>
+<div class="card">
+  <table class="table"><thead><tr><th>#</th><th><%= t('username') %></th><th><%= t('role') %></th></tr></thead>
+  <tbody>
+    <% rows.forEach(u=>{ %>
+      <tr><td><%= u.id %></td><td><%= u.username %></td><td><%= u.role %></td></tr>
+    <% }) %>
+  </tbody></table>
+  <div class="footer-actions"><a class="btn" href="/">⬅️ <%= t('back_dashboard') %></a></div>
+</div>
+<%- include('layout_foot') %>

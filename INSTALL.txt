@@ -1,0 +1,18 @@
+طريقة تشغيل المشروع (النسخة الموسّعة):
+
+1) فك الضغط:
+   unzip sona-pro-v5-contracts-full-arabic.zip
+   cd sona-pro-v5-contracts-full-arabic
+
+2) تثبيت الاعتماديات:
+   npm install
+
+3) التشغيل:
+   node server.js
+
+4) افتح المتصفح على:
+   http://localhost:3000
+
+بيانات الدخول:
+   اسم المستخدم: sona
+   كلمة المرور: sona

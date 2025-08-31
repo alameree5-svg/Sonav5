@@ -1,0 +1,22 @@
+
+<%- include('layout_head',{title:t('settings'),lang,user}) %>
+<div class="card">
+  <form method="POST" action="/settings">
+    <div class="row">
+      <div class="col"><label><%= t('brand_name') %></label><input name="brand_name" value="<%= s.brand_name||'' %>"></div>
+      <div class="col"><label><%= t('tax_enabled') %></label>
+        <select name="vat_enabled"><option value="1" <%= s.vat_enabled=='1'?'selected':'' %>><%= t('yes') %></option><option value="0" <%= s.vat_enabled=='0'?'selected':'' %>><%= t('no') %></option></select>
+      </div>
+      <div class="col"><label><%= t('vat_percent') %></label><input type="number" name="vat_percent" step="0.1" value="<%= s.vat_percent||5 %>"></div>
+      <div class="col"><label><%= t('show_tax_number') %></label>
+        <select name="show_tax_number"><option value="1" <%= s.show_tax_number=='1'?'selected':'' %>><%= t('yes') %></option><option value="0" <%= s.show_tax_number=='0'?'selected':'' %>><%= t('no') %></option></select>
+      </div>
+      <div class="col"><label><%= t('tax_number') %></label><input name="tax_number" value="<%= s.tax_number||'' %>"></div>
+    </div>
+    <div class="footer-actions">
+      <button class="btn"><%= t('save') %></button>
+      <a class="btn" href="/">⬅️ <%= t('back_dashboard') %></a>
+    </div>
+  </form>
+</div>
+<%- include('layout_foot') %>

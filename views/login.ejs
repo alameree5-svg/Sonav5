@@ -1,0 +1,20 @@
+
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تسجيل الدخول - سونا</title>
+<link rel="stylesheet" href="/style.css"></head><body>
+<div class="container">
+  <div class="header"><img src="/logo.png" alt="Sona Logo"></div>
+  <div class="card" style="max-width:520px;margin:auto">
+    <h2>تسجيل الدخول</h2>
+    <% if(error){ %><div class="flash"><%= error %></div><% } %>
+    <form method="POST" action="/login">
+      <label>اسم المستخدم</label><input name="username" placeholder="sona" required>
+      <label>كلمة المرور</label><input type="password" name="password" placeholder="sona" required>
+      <div style="margin-top:10px">
+        <button class="btn" type="submit">🔑 دخول</button>
+      </div>
+    </form>
+  </div>
+</div>
+</body></html>

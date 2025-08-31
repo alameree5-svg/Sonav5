@@ -1,0 +1,20 @@
+
+<%- include('layout_head',{title:t('reports'),lang,user}) %>
+<div class="card"><h3><%= t('search_contracts') %></h3>
+<form method="GET" action="/reports">
+  <input name="q" placeholder="<%= t('search_placeholder') %>" value="<%= q %>">
+  <button class="btn"><%= t('search') %></button>
+</form></div>
+<div class="card">
+<table class="table"><thead><tr><th><%= t('type') %></th><th><%= t('contract_no') %></th><th><%= t('name') %></th><th><%= t('phone') %></th></tr></thead><tbody>
+<% results.forEach(r=>{ %>
+  <tr><td><%= r.type %></td><td><a href="/contracts/<%= r.kind %>/<%= r.id %>">#<%= r.contract_no %></a></td><td><%= r.name %></td><td><%= r.phone||'' %></td></tr>
+<% }) %>
+</tbody></table>
+</div>
+<div class="card">
+  <h3><%= t('totals_aed') %></h3>
+  <p><b><%= total.toFixed(2) %> <%= t('currency') %></b></p>
+  <div class="footer-actions"><a class="btn" href="/">⬅️ <%= t('back_dashboard') %></a></div>
+</div>
+<%- include('layout_foot') %>

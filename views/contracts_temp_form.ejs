@@ -1,0 +1,52 @@
+
+<%- include('layout_head',{title:(mode==='new'?t('add_temp'):t('edit_temp')),lang,user}) %>
+<div class="card"><h3><%= (mode==='new'?t('add_temp'):t('edit_temp')) %></h3>
+<form method="POST" action="<%= postUrl %>">
+  <div class="row">
+    <div class="col"><label><%= t('contract_no') %></label><input name="contract_no" value="<%= item.contract_no||autoNo %>" readonly></div>
+    <div class="col"><label><%= t('first_party') %></label><input value="سونا للتوظيف – العين" readonly></div>
+    <div class="col"><label><%= t('employee_name') %></label><input name="employee_name" value="<%= item.employee_name||'' %>" required></div>
+    <div class="col"><label><%= t('job_title') %></label><input name="job_title" value="<%= item.job_title||'' %>" required></div>
+    <div class="col"><label><%= t('client_name') %></label><input name="client_name" value="<%= item.client_name||'' %>" required></div>
+    <div class="col"><label><%= t('third_party') %></label><input name="third_party_name" value="<%= item.third_party_name||'' %>"></div>
+    <div class="col"><label><%= t('date_to') %></label><input type="date" name="date_to" value="<%= item.date_to||'' %>"></div>
+    <div class="col"><label><%= t('contract_lang') %></label><select name="lang"><option value="ar" <%= item.lang==='ar'?'selected':'' %>>عربي</option><option value="en" <%= item.lang==='en'?'selected':'' %>>English</option></select></div>
+  </div>
+
+  <label><%= t('special_terms') %> <small>(<%= t('can_edit') %>)</small></label>
+  <textarea name="terms" rows="6"><%= item.terms||defaultTerms %></textarea>
+
+  <h4><%= t('signatures') %></h4>
+  <script src="/sig.js"></script>
+  <div class="row">
+    <div class="col">
+      <label><%= t('sign_first_party') %></label>
+      <canvas id="sig1" class="sig-pad" width="400" height="140"></canvas><br>
+      <button type="button" class="btn" id="sig1-clear"><%= t('clear') %></button>
+      <button type="button" class="btn" id="sig1-save"><%= t('save_sign') %></button>
+      <input type="hidden" name="sig_first_party" value="<%= item.sig_first_party||'' %>">
+    </div>
+    <div class="col">
+      <label><%= t('sign_second_party') %></label>
+      <canvas id="sig2" class="sig-pad" width="400" height="140"></canvas><br>
+      <button type="button" class="btn" id="sig2-clear"><%= t('clear') %></button>
+      <button type="button" class="btn" id="sig2-save"><%= t('save_sign') %></button>
+      <input type="hidden" name="sig_second_party" value="<%= item.sig_second_party||'' %>">
+    </div>
+    <div class="col">
+      <label><%= t('sign_employee') %></label>
+      <canvas id="sig3" class="sig-pad" width="400" height="140"></canvas><br>
+      <button type="button" class="btn" id="sig3-clear"><%= t('clear') %></button>
+      <button type="button" class="btn" id="sig3-save"><%= t('save_sign') %></button>
+      <input type="hidden" name="sig_employee" value="<%= item.sig_employee||'' %>">
+    </div>
+  </div>
+  <script>SigPad('sig1','sig_first_party'); SigPad('sig2','sig_second_party'); SigPad('sig3','sig_employee');</script>
+
+  <div class="footer-actions">
+    <button class="btn" type="submit"><%= t('save') %></button>
+    <a class="btn" href="/contracts/temp">⬅️ <%= t('back_list') %></a>
+  </div>
+</form>
+</div>
+<%- include('layout_foot') %>

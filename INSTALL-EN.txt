@@ -1,0 +1,18 @@
+How to run (Expanded version):
+
+1) Unzip:
+   unzip sona-pro-v5-contracts-full-arabic.zip
+   cd sona-pro-v5-contracts-full-arabic
+
+2) Install:
+   npm install
+
+3) Start server:
+   node server.js
+
+4) Open browser:
+   http://localhost:3000
+
+Login:
+   username: sona
+   password: sona

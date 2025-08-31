@@ -1,0 +1,21 @@
+
+<!DOCTYPE html><html lang="<%= lang %>" dir="<%= lang==='ar'?'rtl':'ltr' %>"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %></title>
+<link rel="stylesheet" href="/style.css"></head><body>
+<a class="lang" href="/lang/toggle">AR/EN</a>
+<div class="container">
+  <div class="header"><img src="/logo.png" alt="Sona Logo"></div>
+  <div class="nav">
+    <% if(user){ %>
+    <a href="/"> <%= t('nav_dashboard') %> </a>
+    <a href="/contracts/temp"><%= t('nav_temp') %></a>
+    <a href="/contracts/perm"><%= t('nav_perm') %></a>
+    <a href="/contracts/trial"><%= t('nav_trial') %></a>
+    <a href="/payments"><%= t('nav_payments') %></a>
+    <a href="/reports"><%= t('nav_reports') %></a>
+    <a href="/settings"><%= t('nav_settings') %></a>
+    <a href="/users"><%= t('nav_users') %></a>
+    <a href="/logout"><%= t('nav_logout') %></a>
+    <% } %>
+  </div>

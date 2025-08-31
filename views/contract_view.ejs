@@ -1,0 +1,17 @@
+
+<%- include('layout_head',{title:t('view_contract'),lang,user}) %>
+  <div class="card">
+    <h3><%= t('contract_type') %> <%= typeLabel %> - #<%= item.contract_no %></h3>
+    <p><b><%= t('first_party') %>:</b> سونا للتوظيف – العين</p>
+    <p><b><%= t('name') %>:</b> <%= item.name %></p>
+    <% if(item.job_title){ %><p><b><%= t('job_title') %>:</b> <%= item.job_title %></p><% } %>
+    <% if(item.phone){ %><p><b><%= t('phone') %>:</b> <%= item.phone %></p><% } %>
+    <p><b><%= t('created_at') %>:</b> <%= item.created_at %></p>
+    <% if(item.date_to){ %><p><b><%= t('ends_at') %>:</b> <%= item.date_to %></p><% } %>
+    <div class="card"><h4><%= t('special_terms') %></h4><pre style="white-space:pre-wrap"><%= item.terms %></pre></div>
+    <div class="footer-actions">
+      <a class="btn" href="/contracts/<%= kind %>/<%= item.id %>/pdf">PDF</a>
+      <a class="btn" href="/">⬅️ <%= t('back_dashboard') %></a>
+    </div>
+  </div>
+<%- include('layout_foot') %>
